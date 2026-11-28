@@ -359,6 +359,10 @@ const journeyPhotos = [
     html[data-type="service"] .footer-site-card img { display: block; flex: none; width: 48px; height: 48px; object-fit: contain; }
     html[data-type="service"] .footer__legal { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--p-muted); font-size: var(--t-small); }
     @media (max-width: 767px) {
+      html[data-type="service"] .hero .photo-chain--hero { top: calc(var(--nav) + 8px); bottom: auto; }
+      html[data-type="service"] .hero__media .ly-float { left: 12px; bottom: 12px; width: min(150px, calc(100% - 24px)); gap: 4px; padding: 8px; border-radius: 8px; }
+      html[data-type="service"] .hero__media .portfolio-fact { font-size: 19px; }
+      html[data-type="service"] .hero__media .ly-float__title { font-size: 12px; line-height: 1.25; }
       html[data-type="service"] .footer-main { grid-template-columns: minmax(0, 1fr); gap: 28px; }
       html[data-type="service"] .footer-contact { grid-template-columns: minmax(0, 1fr); }
       html[data-type="service"] .footer-contact a { width: fit-content; max-width: 100%; }

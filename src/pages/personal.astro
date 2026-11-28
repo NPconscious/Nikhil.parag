@@ -259,6 +259,7 @@ const readingCoverLoop = Array.from({ length: 5 }, () => readingCovers).flat();
       html[data-type="service"] .interest-grid,
       html[data-type="service"] .currently-layout { grid-template-columns: 1fr; }
       html[data-type="service"] .personal-hero { min-height: 680px; }
+      html[data-type="service"] .personal-hero .personal-photo-chain { top: calc(var(--nav) + 8px); bottom: auto; }
       html[data-type="service"] .personal-hero .photo-chain__frame { flex-basis: 108px; }
       html[data-type="service"] .personal-hero .personal-hero__media { width: min(100%, 480px); flex: 0 0 auto; margin: var(--s-6) auto 0; }
       html[data-type="service"] .personal-hero .hero__text { padding-block: 0 40px; }
