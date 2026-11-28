@@ -1,5 +1,16 @@
 ---
 import TasteLayout from "../layouts/TasteLayout.astro";
+
+const readingCovers = [
+  "/personal-books/01.webp",
+  "/personal-books/02.webp",
+  "/personal-books/03.webp",
+  "/personal-books/04.webp",
+  "/personal-books/05.webp",
+  "/personal-books/06.webp",
+  "/personal-books/07.webp",
+];
+const readingCoverLoop = Array.from({ length: 5 }, () => readingCovers).flat();
 ---
 
 <TasteLayout
@@ -26,11 +37,21 @@ import TasteLayout from "../layouts/TasteLayout.astro";
   </header>
 
   <main id="top" class="personal-page">
-    <section class="hero personal-hero" data-enter aria-labelledby="personal-title">
-      <img class="personal-hero__background" src="/coding-reading-writing-journey.png" alt="" aria-hidden="true" fetchpriority="high" />
+    <section class="hero hero--split personal-hero" data-enter aria-labelledby="personal-title">
+      <div class="photo-chain photo-chain--hero personal-photo-chain" aria-hidden="true">
+        <div class="photo-chain__viewport">
+          <div class="photo-chain__track">
+            <div class="photo-chain__group">
+              {readingCoverLoop.map((src) => (
+                <figure class="photo-chain__frame"><img src={src} alt="" loading="eager" decoding="async" /></figure>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
       <div class="wrap">
-        <div class="hero-text personal-hero__content">
-          <div class="hero__text">
+        <div class="hero-text grid hero__grid personal-hero__content">
+          <div class="hero__text span-6">
             <p class="t-label">Away from the work</p>
             <h1 id="personal-title">The Lore Kepper</h1>
             <div class="hero__lead personal-hero__story">
@@ -42,6 +63,9 @@ import TasteLayout from "../layouts/TasteLayout.astro";
               <a class="btn btn--primary" href="#interests">Explore my interests</a>
               <a class="btn btn--secondary" href="#currently">View my work</a>
             </div>
+          </div>
+          <div class="hero__media span-6 start-7 personal-hero__media">
+            <img src="/coding-reading-writing-journey.png" alt="Illustration of Nikhil reading manga, coding, and writing a novel" fetchpriority="high" />
           </div>
         </div>
       </div>
@@ -55,7 +79,7 @@ import TasteLayout from "../layouts/TasteLayout.astro";
         </div>
         <div class="interest-grid">
           <article class="interest-block">
-            <p class="interest-index">01 / FICTION</p>
+            <p class="interest-index">FICTION</p>
             <h3>Worlds built from stories</h3>
             <p>Anime, manga, webtoons, manhwa, fantasy and science fiction. I enjoy the lore, characters and ideas that make a fictional world worth returning to.</p>
             <ul class="interest-tags" aria-label="Fiction interests">
@@ -63,7 +87,7 @@ import TasteLayout from "../layouts/TasteLayout.astro";
             </ul>
           </article>
           <article class="interest-block interest-block--seeker">
-            <p class="interest-index">02 / CURIOSITY</p>
+            <p class="interest-index">CURIOSITY</p>
             <h3>How the world fits together</h3>
             <p>Space, artificial intelligence, history, geography, geopolitics, science, economics, psychology and the ideas behind society.</p>
             <ul class="interest-tags" aria-label="Topics I explore">
@@ -85,19 +109,19 @@ import TasteLayout from "../layouts/TasteLayout.astro";
         </div>
         <div class="story-grid">
           <a class="story-card" href="https://mangaanimewebtoon.com/reviews/" target="_blank" rel="noopener noreferrer">
-            <span class="story-card__number">01</span><h3>Reviews</h3>
+            <h3>Reviews</h3>
             <p>Thoughts on what is worth reading or watching, what is overhyped, and the hidden gems.</p>
-            <span class="story-card__link">Read reviews <span aria-hidden="true">â†—</span></span>
+            <span class="story-card__link">Read reviews</span>
           </a>
           <a class="story-card" href="https://mangaanimewebtoon.com/news/" target="_blank" rel="noopener noreferrer">
-            <span class="story-card__number">02</span><h3>News</h3>
+            <h3>News</h3>
             <p>Announcements, releases and updates from across anime, manga and webtoons.</p>
-            <span class="story-card__link">Read the latest <span aria-hidden="true">â†—</span></span>
+            <span class="story-card__link">Read the latest</span>
           </a>
           <a class="story-card" href="https://mangaanimewebtoon.com/webnovel/" target="_blank" rel="noopener noreferrer">
-            <span class="story-card__number">03</span><h3>Webnovels</h3>
+            <h3>Webnovels</h3>
             <p>Long-form fantasy, cultivation, isekai and system stories with room to build whole worlds.</p>
-            <span class="story-card__link">Explore webnovels <span aria-hidden="true">â†—</span></span>
+            <span class="story-card__link">Explore webnovels</span>
           </a>
         </div>
       </div>
@@ -171,9 +195,18 @@ import TasteLayout from "../layouts/TasteLayout.astro";
     html[data-type="service"] body::before { display: none; }
     html[data-type="service"] main { width: 100%; max-width: none; margin: 0; overflow: visible; }
     html[data-type="service"] .personal-hero { position: relative; min-height: clamp(560px, 76svh, 820px); display: flex; align-items: center; overflow: hidden; background: #141512; }
-    html[data-type="service"] .personal-hero__background { position: absolute; inset: 0 0 0 auto; width: min(68%, 980px); height: min(88%, 720px); margin-block: auto; object-fit: contain; object-position: right center; opacity: .88; mask-image: linear-gradient(90deg, transparent 0%, #000 36%, #000 94%, transparent 100%); }
-    html[data-type="service"] .personal-hero > .wrap { position: relative; z-index: 1; }
-    html[data-type="service"] .personal-hero__content { width: min(100%, 620px); }
+    html[data-type="service"] .personal-hero .personal-photo-chain { position: absolute; inset: auto 0 0; z-index: 1; width: 100%; overflow: hidden; background: transparent; opacity: .42; pointer-events: none; }
+    html[data-type="service"] .personal-hero > .wrap { position: relative; z-index: 2; }
+    html[data-type="service"] .personal-hero__content { width: min(100%, 1240px); }
+    html[data-type="service"] .personal-hero .personal-hero__media { width: 100%; height: auto; min-height: 0; aspect-ratio: 1 / 1; align-self: center; background: transparent; }
+    html[data-type="service"] .personal-hero .personal-hero__media > img { object-fit: contain; object-position: center; }
+    html[data-type="service"] .personal-hero .photo-chain__viewport { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+    html[data-type="service"] .personal-hero .photo-chain__track,
+    html[data-type="service"] .personal-hero .photo-chain__group { display: flex; width: max-content; align-items: stretch; gap: clamp(6px, .7vw, 10px); }
+    html[data-type="service"] .personal-hero .photo-chain__track { gap: 0; animation: personal-photo-chain-drift 58s linear infinite; will-change: transform; }
+    html[data-type="service"] .personal-hero .photo-chain__frame { flex: 0 0 clamp(105px, 11vw, 150px); aspect-ratio: 2 / 3; margin: 0; overflow: hidden; background: #141512; }
+    html[data-type="service"] .personal-hero .photo-chain__frame img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    @keyframes personal-photo-chain-drift { to { transform: translateX(-20%); } }
     html[data-type="service"] .personal-hero .hero__text { padding-block: 0 48px; }
     html[data-type="service"] .personal-hero h1 { max-width: 13ch; font-size: clamp(3.25rem, 5.5vw, 4.75rem); line-height: 1; }
     html[data-type="service"] .personal-hero .hero__lead { max-width: 48ch; }
@@ -183,16 +216,20 @@ import TasteLayout from "../layouts/TasteLayout.astro";
     html[data-type="service"] .personal-interests .section-head .t-label,
     html[data-type="service"] .personal-stories .section-head .t-label,
     html[data-type="service"] .personal-currently .section-head .t-label { margin: 0 0 var(--s-3); color: var(--p-muted); }
-    html[data-type="service"] .personal-interests { background: var(--p-surface); }
+    html[data-type="service"] .personal-interests { --bg: #ecebe4; --ink: #171811; --muted: #575950; --accent: #a99d25; --p-bg: #ecebe4; --p-surface: #ecebe4; --p-ink: #171811; --p-muted: #575950; --p-inv-bg: #ecebe4; --p-inv-ink: #171811; --p-inv-muted: #575950; --p-inv-accent: #a99d25; --line: rgb(23 24 17 / 18%); background: #ecebe4; color: #171811; }
+    html[data-type="service"] .personal-interests .section-head { max-width: 820px; margin-bottom: clamp(36px, 5vw, 64px); }
+    html[data-type="service"] .personal-interests .section-head h2 { max-width: 12ch; margin-bottom: 0; font: 400 clamp(46px, 6vw, 82px)/.98 var(--font-display); letter-spacing: var(--display-tracking); }
     html[data-type="service"] .interest-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--gutter); }
-    html[data-type="service"] .interest-block { min-width: 0; padding: clamp(24px,4vw,56px); background: var(--p-bg); }
-    html[data-type="service"] .interest-index { margin: 0 0 var(--s-7); color: var(--p-muted); font-size: var(--t-small); letter-spacing: .08em; }
-    html[data-type="service"] .interest-block h3 { margin: 0 0 var(--s-4); font: 400 clamp(26px,3vw,40px)/1.12 var(--font-display); letter-spacing: var(--display-tracking); }
+    html[data-type="service"] .interest-block { min-width: 0; padding: 20px 0 0; border-top: 1px solid var(--line); background: transparent; }
+    html[data-type="service"] .interest-index { margin: 0 0 var(--s-5); color: var(--p-muted); font-size: var(--t-small); letter-spacing: .12em; }
+    html[data-type="service"] .interest-block h3 { max-width: 14ch; margin: 0 0 var(--s-4); font: 400 clamp(32px,4vw,54px)/1.04 var(--font-display); letter-spacing: var(--display-tracking); }
     html[data-type="service"] .interest-block > p:not(.interest-index) { max-width: 48ch; color: var(--p-muted); line-height: 1.65; }
     html[data-type="service"] .interest-tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: var(--s-6) 0 0; }
     html[data-type="service"] .interest-tags li { padding: 7px 11px; border: 1px solid color-mix(in oklab,var(--p-ink) 20%,transparent); border-radius: 999px; font-size: var(--t-small); }
-    html[data-type="service"] .stories-heading { display: flex; align-items: end; justify-content: space-between; gap: var(--s-6); margin-bottom: var(--s-6); }
+    html[data-type="service"] .personal-stories { background: var(--p-bg); color: var(--p-ink); }
+    html[data-type="service"] .stories-heading { display: flex; align-items: end; justify-content: space-between; gap: var(--s-6); margin-bottom: clamp(28px, 4vw, 52px); }
     html[data-type="service"] .stories-heading .section-head { margin: 0; }
+    html[data-type="service"] .personal-stories .section-head h2 { max-width: 13ch; margin-bottom: 0; font: 400 clamp(46px, 6vw, 82px)/.98 var(--font-display); letter-spacing: var(--display-tracking); }
     html[data-type="service"] .story-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     html[data-type="service"] .story-card { display: flex; flex-direction: column; min-height: 280px; padding: var(--s-6); color: var(--p-ink); text-decoration: none; border-right: 1px solid var(--line); transition: background .2s ease; }
     html[data-type="service"] .story-card:last-child { border-right: 0; }
@@ -200,8 +237,9 @@ import TasteLayout from "../layouts/TasteLayout.astro";
     html[data-type="service"] .story-card__number { color: var(--p-muted); font-size: var(--t-small); }
     html[data-type="service"] .story-card h3 { margin: auto 0 var(--s-3); font: 400 clamp(26px,3vw,36px)/1.1 var(--font-display); letter-spacing: var(--display-tracking); }
     html[data-type="service"] .story-card p { max-width: 36ch; color: var(--p-muted); line-height: 1.55; }
-    html[data-type="service"] .story-card__link { display: flex; justify-content: space-between; gap: 12px; margin-top: var(--s-5); font-size: var(--t-small); }
-    html[data-type="service"] .personal-currently { background: var(--p-inv-bg); color: var(--p-inv-ink); }
+    html[data-type="service"] .story-card__link { display: inline-flex; width: fit-content; margin-top: var(--s-5); padding-bottom: 4px; border-bottom: 1px solid currentColor; font-size: var(--t-small); }
+    html[data-type="service"] .personal-currently { --bg: #ecebe4; --ink: #171811; --muted: #575950; --p-ink: #171811; --p-muted: #575950; --p-inv-bg: #ecebe4; --p-inv-ink: #171811; --p-inv-muted: #575950; --p-inv-accent: #a99d25; --line: rgb(23 24 17 / 18%); background: #ecebe4; color: #171811; }
+    html[data-type="service"] .personal-currently .section-head h2 { max-width: 11ch; margin-bottom: 0; font: 400 clamp(42px, 5.5vw, 76px)/.98 var(--font-display); letter-spacing: var(--display-tracking); }
     html[data-type="service"] .personal-currently .t-label { color: var(--p-inv-muted) !important; }
     html[data-type="service"] .currently-layout { display: grid; grid-template-columns: 5fr 7fr; gap: var(--gutter); }
     html[data-type="service"] .currently-layout .section-head { margin: 0; }
@@ -220,9 +258,9 @@ import TasteLayout from "../layouts/TasteLayout.astro";
     @media (max-width: 767px) {
       html[data-type="service"] .interest-grid,
       html[data-type="service"] .currently-layout { grid-template-columns: 1fr; }
-      html[data-type="service"] .personal-hero { min-height: 680px; align-items: end; }
-      html[data-type="service"] .personal-hero__background { inset: 0 0 auto; width: 100%; height: 62%; object-position: center top; opacity: .58; mask-image: linear-gradient(180deg, #000 0%, #000 68%, transparent 100%); }
-      html[data-type="service"] .personal-hero__content { width: 100%; }
+      html[data-type="service"] .personal-hero { min-height: 680px; }
+      html[data-type="service"] .personal-hero .photo-chain__frame { flex-basis: 108px; }
+      html[data-type="service"] .personal-hero .personal-hero__media { width: min(100%, 480px); flex: 0 0 auto; margin: var(--s-6) auto 0; }
       html[data-type="service"] .personal-hero .hero__text { padding-block: 0 40px; }
       html[data-type="service"] .personal-hero h1 { font-size: clamp(2.75rem, 10vw, 3.5rem); }
       html[data-type="service"] .story-grid { grid-template-columns: 1fr; }
@@ -234,6 +272,10 @@ import TasteLayout from "../layouts/TasteLayout.astro";
       html[data-type="service"] .personal-footer__inner > .link { grid-column: 1; grid-row: auto; }
       html[data-type="service"] .footer-contact { align-items: stretch; }
       html[data-type="service"] .footer-contact a { max-width: 100%; overflow-wrap: anywhere; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html[data-type="service"] .personal-hero .photo-chain__track { animation: none; will-change: auto; }
+      html[data-type="service"] .personal-hero .photo-chain__viewport { overflow-x: auto; scrollbar-width: thin; }
     }
     html[data-type="service"] .personal-footer { padding: clamp(28px, 4vw, 56px) 0; border-top: 0; }
     html[data-type="service"] .personal-footer .footer-main { display: grid; grid-template-columns: minmax(220px, .75fr) minmax(0, 1.25fr); gap: clamp(32px, 7vw, 100px); align-items: start; }
