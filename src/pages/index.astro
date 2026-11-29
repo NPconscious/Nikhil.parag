@@ -44,7 +44,6 @@ import TasteLayout from "../layouts/TasteLayout.astro";
           <span class="about-split__description">Stories, games, worlds and the questions that keep me curious.</span>
           <span class="about-split__action">Enter the story <span aria-hidden="true">↗</span></span>
         </a>
-        <span class="about-split__caption" aria-hidden="true">Nikhil Parag <span>·</span> two sides, one curious mind</span>
       </div>
     </section>
   </main>
@@ -79,7 +78,7 @@ import TasteLayout from "../layouts/TasteLayout.astro";
     html[data-type="service"] body { color-scheme: light; background: var(--p-bg); color: var(--p-ink); font-family: var(--font-text); }
     html[data-type="service"] body::before { display: none; }
     html[data-type="service"] main { width: 100%; max-width: none; margin: 0; overflow: visible; }
-    html[data-type="service"] .about-split { position: relative; min-height: calc(100svh - 80px); overflow: hidden; background: #e8e8e3; }
+    html[data-type="service"] .about-split { position: relative; min-height: calc(100svh - 80px); padding-top: var(--nav); overflow: hidden; background: #e8e8e3; }
     html[data-type="service"] .about-split__image { --split: 48%; position: relative; min-height: calc(100svh - 80px); overflow: hidden; isolation: isolate; color: #fff; background: #282522; }
     html[data-type="service"] .about-split__portrait { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 22%; }
     html[data-type="service"] .about-split__portrait--professional { transform: scale(1.12) translateX(5.4%); }
@@ -102,7 +101,7 @@ import TasteLayout from "../layouts/TasteLayout.astro";
     html[data-type="service"] .about-split__divider { position: absolute; z-index: 4; top: 0; bottom: 0; left: var(--split); width: 2px; translate: -50% 0; background: #fff; box-shadow: 0 0 16px rgba(0,0,0,.28); pointer-events: none; transition: left .55s cubic-bezier(.2,.75,.2,1); }
     html[data-type="service"] .about-split__image { cursor: default; }
     @media (max-width: 767px) {
-      html[data-type="service"] .about-split { min-height: 0; }
+      html[data-type="service"] main > .about-split { height: auto; min-height: 0; padding: var(--nav) 0 0; }
       html[data-type="service"] .about-split__image { min-height: 78svh; }
       html[data-type="service"] .about-split__portrait--professional { object-position: center 22%; }
       html[data-type="service"] .about-split__portrait--lorekeeper { object-position: center 18%; }
@@ -174,16 +173,35 @@ import TasteLayout from "../layouts/TasteLayout.astro";
   <script>
     const split = document.querySelector<HTMLElement>("[data-reveal]");
     if (split) {
+      let touchSelection: "professional" | "lorekeeper" | null = null;
       split.addEventListener("pointermove", (event) => {
         if (event.pointerType === "touch") return;
+        touchSelection = null;
         const bounds = split.getBoundingClientRect();
         const pointer = (event.clientX - bounds.left) / bounds.width;
-        split.style.setProperty("--split", pointer < 0.5 ? "68%" : "32%");
+        split.style.setProperty("--split", pointer < 0.5 ? "78%" : "16%");
       });
-      split.addEventListener("pointerleave", () => split.style.setProperty("--split", "48%"));
+      split.addEventListener("click", (event) => {
+        if (navigator.maxTouchPoints === 0 || (event.target as HTMLElement).closest("a")) return;
+        const bounds = split.getBoundingClientRect();
+        const pointer = (event.clientX - bounds.left) / bounds.width;
+        const side = pointer < 0.5 ? "professional" : "lorekeeper";
+        if (touchSelection === side || (pointer >= 0.43 && pointer <= 0.57)) {
+          touchSelection = null;
+          split.style.setProperty("--split", "48%");
+          return;
+        }
+        touchSelection = side;
+        split.style.setProperty("--split", side === "professional" ? "78%" : "16%");
+      });
+      split.addEventListener("pointerleave", (event) => {
+        if (event.pointerType === "touch") return;
+        touchSelection = null;
+        split.style.setProperty("--split", "48%");
+      });
       split.addEventListener("focusin", (event) => {
         const target = event.target as HTMLElement;
-        split.style.setProperty("--split", target.closest(".about-split__label--professional") ? "68%" : "32%");
+        split.style.setProperty("--split", target.closest(".about-split__label--professional") ? "78%" : "16%");
       });
       split.addEventListener("focusout", () => split.style.setProperty("--split", "48%"));
     }

@@ -1,0 +1,47 @@
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: page-leave 160ms cubic-bezier(.45, 0, 1, 1) both;
+}
+
+::view-transition-new(root) {
+  animation: page-arrive 260ms cubic-bezier(.16, 1, .3, 1) both;
+}
+
+@keyframes page-leave {
+  to {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes page-arrive {
+  from {
+    opacity: .82;
+    transform: translateY(7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a:active {
+    opacity: .78;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: .01ms;
+  }
+}
