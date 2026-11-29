@@ -37,7 +37,7 @@ const readingCoverLoop = Array.from({ length: 5 }, () => readingCovers).flat();
   </header>
 
   <main id="top" class="personal-page">
-    <section class="hero hero--split personal-hero" data-enter aria-labelledby="personal-title">
+    <section class="hero personal-hero" data-enter aria-labelledby="personal-title">
       <div class="photo-chain photo-chain--hero personal-photo-chain" aria-hidden="true">
         <div class="photo-chain__viewport">
           <div class="photo-chain__track">
@@ -51,8 +51,7 @@ const readingCoverLoop = Array.from({ length: 5 }, () => readingCovers).flat();
       </div>
       <div class="wrap">
         <div class="hero-text grid hero__grid personal-hero__content">
-          <div class="hero__text span-6">
-            <p class="t-label">Away from the work</p>
+          <div class="hero__text personal-hero__text">
             <h1 id="personal-title">The Lore Kepper</h1>
             <div class="hero__lead personal-hero__story">
               <p>I&#8217;m a big fan of fiction. I love getting lost in worlds created by authors, whether it&#8217;s novels, manga, anime or games. But what fascinates me even more is how often these imagined worlds reflect our own reality.</p>
@@ -63,9 +62,6 @@ const readingCoverLoop = Array.from({ length: 5 }, () => readingCovers).flat();
               <a class="btn btn--primary" href="#interests">Explore my interests</a>
               <a class="btn btn--secondary" href="#currently">View my work</a>
             </div>
-          </div>
-          <div class="hero__media span-6 start-7 personal-hero__media">
-            <img src="/coding-reading-writing-journey.png" alt="Illustration of Nikhil reading manga, coding, and writing a novel" fetchpriority="high" />
           </div>
         </div>
       </div>
@@ -90,9 +86,6 @@ const readingCoverLoop = Array.from({ length: 5 }, () => readingCovers).flat();
             <p class="interest-index">CURIOSITY</p>
             <h3>How the world fits together</h3>
             <p>Space, artificial intelligence, history, geography, geopolitics, science, economics, psychology and the ideas behind society.</p>
-            <ul class="interest-tags" aria-label="Topics I explore">
-              <li>Space</li><li>AI</li><li>History</li><li>Science</li><li>Psychology</li><li>Society</li>
-            </ul>
           </article>
         </div>
       </div>
@@ -102,7 +95,6 @@ const readingCoverLoop = Array.from({ length: 5 }, () => readingCovers).flat();
       <div class="wrap">
         <div class="stories-heading">
           <div class="section-head">
-            <p class="t-label">A project for readers</p>
             <h2 id="stories-title">Manga Anime Webtoon</h2>
           </div>
           <a class="btn btn--secondary" href="https://mangaanimewebtoon.com/" target="_blank" rel="noopener noreferrer">Visit the site</a>
@@ -130,7 +122,6 @@ const readingCoverLoop = Array.from({ length: 5 }, () => readingCovers).flat();
     <section class="section personal-currently" id="currently" aria-labelledby="currently-title">
       <div class="wrap currently-layout">
         <div class="section-head">
-          <p class="t-label">On the page right now</p>
           <h2 id="currently-title">Currently reading and writing</h2>
         </div>
         <div class="currently-list">
@@ -198,8 +189,7 @@ const readingCoverLoop = Array.from({ length: 5 }, () => readingCovers).flat();
     html[data-type="service"] .personal-hero .personal-photo-chain { position: absolute; inset: auto 0 0; z-index: 1; width: 100%; overflow: hidden; background: transparent; opacity: .42; pointer-events: none; }
     html[data-type="service"] .personal-hero > .wrap { position: relative; z-index: 2; }
     html[data-type="service"] .personal-hero__content { width: min(100%, 1240px); }
-    html[data-type="service"] .personal-hero .personal-hero__media { width: 100%; height: auto; min-height: 0; aspect-ratio: 1 / 1; align-self: center; background: transparent; }
-    html[data-type="service"] .personal-hero .personal-hero__media > img { object-fit: contain; object-position: center; }
+    html[data-type="service"] .personal-hero__text { grid-column: 1 / -1; max-width: 900px; }
     html[data-type="service"] .personal-hero .photo-chain__viewport { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
     html[data-type="service"] .personal-hero .photo-chain__track,
     html[data-type="service"] .personal-hero .photo-chain__group { display: flex; width: max-content; align-items: stretch; gap: clamp(6px, .7vw, 10px); }
@@ -261,7 +251,6 @@ const readingCoverLoop = Array.from({ length: 5 }, () => readingCovers).flat();
       html[data-type="service"] .personal-hero { min-height: 680px; }
       html[data-type="service"] .personal-hero .personal-photo-chain { top: calc(var(--nav) + 8px); bottom: auto; }
       html[data-type="service"] .personal-hero .photo-chain__frame { flex-basis: 108px; }
-      html[data-type="service"] .personal-hero .personal-hero__media { width: min(100%, 480px); flex: 0 0 auto; margin: var(--s-6) auto 0; }
       html[data-type="service"] .personal-hero .hero__text { padding-block: 0 40px; }
       html[data-type="service"] .personal-hero h1 { font-size: clamp(2.75rem, 10vw, 3.5rem); }
       html[data-type="service"] .story-grid { grid-template-columns: 1fr; }

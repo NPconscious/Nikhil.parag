@@ -173,13 +173,26 @@ import TasteLayout from "../layouts/TasteLayout.astro";
   <script>
     const split = document.querySelector<HTMLElement>("[data-reveal]");
     if (split) {
+      const navOptions = document.querySelectorAll<HTMLAnchorElement>(
+        '.nav__links a[href="/professional#top"], .nav__links a[href="/personal"]',
+      );
+      const showSide = (side: "professional" | "lorekeeper") => {
+        split.style.setProperty("--split", side === "professional" ? "96%" : "16%");
+      };
+
+      navOptions.forEach((option) => {
+        const side = option.getAttribute("href") === "/professional#top" ? "professional" : "lorekeeper";
+        option.addEventListener("pointerenter", () => showSide(side));
+        option.addEventListener("focus", () => showSide(side));
+      });
+
       let touchSelection: "professional" | "lorekeeper" | null = null;
       split.addEventListener("pointermove", (event) => {
         if (event.pointerType === "touch") return;
         touchSelection = null;
         const bounds = split.getBoundingClientRect();
         const pointer = (event.clientX - bounds.left) / bounds.width;
-        split.style.setProperty("--split", pointer < 0.5 ? "78%" : "16%");
+        split.style.setProperty("--split", pointer < 0.5 ? "96%" : "16%");
       });
       split.addEventListener("click", (event) => {
         if (navigator.maxTouchPoints === 0 || (event.target as HTMLElement).closest("a")) return;
@@ -192,7 +205,7 @@ import TasteLayout from "../layouts/TasteLayout.astro";
           return;
         }
         touchSelection = side;
-        split.style.setProperty("--split", side === "professional" ? "78%" : "16%");
+        split.style.setProperty("--split", side === "professional" ? "96%" : "16%");
       });
       split.addEventListener("pointerleave", (event) => {
         if (event.pointerType === "touch") return;
@@ -201,9 +214,12 @@ import TasteLayout from "../layouts/TasteLayout.astro";
       });
       split.addEventListener("focusin", (event) => {
         const target = event.target as HTMLElement;
-        split.style.setProperty("--split", target.closest(".about-split__label--professional") ? "78%" : "16%");
+        split.style.setProperty("--split", target.closest(".about-split__label--professional") ? "96%" : "16%");
       });
       split.addEventListener("focusout", () => split.style.setProperty("--split", "48%"));
+      document.querySelector(".nav__links")?.addEventListener("pointerleave", () => {
+        split.style.setProperty("--split", "48%");
+      });
     }
   </script>
 </TasteLayout>
