@@ -78,8 +78,8 @@ import TasteLayout from "../layouts/TasteLayout.astro";
     html[data-type="service"] body { color-scheme: light; background: var(--p-bg); color: var(--p-ink); font-family: var(--font-text); }
     html[data-type="service"] body::before { display: none; }
     html[data-type="service"] main { width: 100%; max-width: none; margin: 0; overflow: visible; }
-    html[data-type="service"] .about-split { position: relative; min-height: calc(100svh - 80px); padding-top: var(--nav); overflow: hidden; background: #e8e8e3; }
-    html[data-type="service"] .about-split__image { --split: 48%; position: relative; min-height: calc(100svh - 80px); overflow: hidden; isolation: isolate; color: #fff; background: #282522; }
+    html[data-type="service"] .about-split { position: relative; min-height: calc(100svh - var(--nav)); padding-top: var(--nav); overflow: hidden; background: #e8e8e3; }
+    html[data-type="service"] .about-split__image { --split: 48%; position: relative; min-height: calc(100svh - var(--nav)); overflow: hidden; isolation: isolate; color: #fff; background: #282522; }
     html[data-type="service"] .about-split__portrait { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 22%; }
     html[data-type="service"] .about-split__portrait--professional { transform: scale(1.12) translateX(5.4%); }
     html[data-type="service"] .about-split__lorekeeper-image { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--split)); transition: clip-path .55s cubic-bezier(.2,.75,.2,1); }
@@ -134,7 +134,7 @@ import TasteLayout from "../layouts/TasteLayout.astro";
     html[data-type="service"] .about-split__title { color: #242321; font-size: clamp(38px, 4.3vw, 68px); }
     html[data-type="service"] .about-split__description { color: #55534e; font-size: 15px; }
     html[data-type="service"] .about-split__action { border-color: rgba(38,35,31,.28); color: #262626; }
-    html[data-type="service"] footer.about-footer { height: auto; min-height: 0; padding: clamp(28px, 4vw, 56px) 0; border-top: 1px solid rgba(255,255,255,.16); background: #141512; color: #f1f0e9; }
+    html[data-type="service"] footer.about-footer { height: auto; min-height: 0; padding: clamp(28px, 4vw, 56px) 0; border-top: 0; background: #141512; color: #f1f0e9; }
     html[data-type="service"] footer.about-footer > .wrap { height: auto; }
     html[data-type="service"] .about-footer .footer-main { display: grid; grid-template-columns: minmax(220px,.75fr) minmax(0,1.25fr); gap: clamp(32px,7vw,100px); align-items: start; }
     html[data-type="service"] .about-footer .footer-say-hi h2 { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .22em; row-gap: 0; margin: 0 0 20px; font: 400 clamp(32px,4vw,48px)/1.05 var(--font-display); letter-spacing: var(--display-tracking); }
