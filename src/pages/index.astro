@@ -24,85 +24,168 @@ import TasteLayout from "../layouts/TasteLayout.astro";
 
   <main id="top" class="about-hub">
     <section class="about-split" aria-label="Choose which side of Nikhil Parag to explore">
-      <a class="about-panel about-panel--professional" href="/professional#top">
-        <img class="about-panel__image" src="/portrait-professional.png" alt="Nikhil Parag smiling in a dark polo shirt" fetchpriority="high" />
-        <span class="about-panel__shade" aria-hidden="true"></span>
-        <span class="about-panel__content">
-          <span class="about-panel__eyebrow">The work</span>
-          <h1>Professional</h1>
-          <span class="about-panel__description">Career experience, projects, research and credentials.</span>
-          <span class="about-panel__action">Explore the portfolio <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
-      <a class="about-panel about-panel--lorekeeper" href="/personal">
-        <img class="about-panel__image" src="/portrait-lorekeeper.png" alt="Cartoon illustration of Nikhil Parag with orange brushstrokes" />
-        <span class="about-panel__shade" aria-hidden="true"></span>
-        <span class="about-panel__content">
-          <span class="about-panel__eyebrow">Away from work</span>
-          <h2>Lorekeeper</h2>
-          <span class="about-panel__description">Stories, games, worlds and the questions that keep me curious.</span>
-          <span class="about-panel__action">Enter the story <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
-      <div class="about-split__caption" aria-hidden="true">Nikhil Parag <span>·</span> two sides, one curious mind</div>
+      <div class="about-split__image" data-reveal style="--split: 48%">
+        <div class="about-split__portrait-frame" aria-hidden="true">
+          <div class="about-split__professional-image">
+            <img class="about-split__portrait about-split__portrait--professional" src="/portrait-professional.png" alt="" fetchpriority="high" />
+          </div>
+          <div class="about-split__lorekeeper-image">
+            <img class="about-split__portrait about-split__portrait--lorekeeper" src="/portrait-lorekeeper-orange.png" alt="" />
+          </div>
+          <div class="about-split__divider" aria-hidden="true"></div>
+        </div>
+        <a class="about-split__label about-split__label--professional" href="/professional#top" aria-label="Explore the professional portfolio">
+          <span class="about-split__eyebrow">The work</span><span class="about-split__title">Professional</span>
+          <span class="about-split__description">Career experience, projects, research and credentials.</span>
+          <span class="about-split__action">Explore the portfolio <span aria-hidden="true">↗</span></span>
+        </a>
+        <a class="about-split__label about-split__label--lorekeeper" href="/personal" aria-label="Enter the personal world of stories and ideas">
+          <span class="about-split__eyebrow">Away from work</span><span class="about-split__title">Lorekeeper</span>
+          <span class="about-split__description">Stories, games, worlds and the questions that keep me curious.</span>
+          <span class="about-split__action">Enter the story <span aria-hidden="true">↗</span></span>
+        </a>
+        <span class="about-split__caption" aria-hidden="true">Nikhil Parag <span>·</span> two sides, one curious mind</span>
+      </div>
     </section>
   </main>
+
+  <footer class="footer closing about-footer" id="contact">
+    <div class="wrap">
+      <div class="footer-main">
+        <div class="footer-sites-column">
+          <div class="footer-sites">
+            <span>My Sites</span>
+            <div class="footer-site-list">
+              <a class="footer-site-card" href="https://nikhilparag.com/" target="_blank" rel="noopener noreferrer"><img src="/favicon.svg" alt="" width="48" height="48" loading="lazy" /><span>Nikhil Parag</span></a>
+              <a class="footer-site-card" href="https://mangaanimewebtoon.com/" target="_blank" rel="noopener noreferrer"><img src="/mangaanimewebtoon-site-logo.ico" alt="" width="48" height="48" loading="lazy" /><span>Manga Anime Webtoon</span></a>
+              <a class="footer-site-card" href="https://npconscious.com/" target="_blank" rel="noopener noreferrer"><img src="/npconscious-footer-mark.png" alt="" width="48" height="48" loading="lazy" /><span>NPconscious.com</span></a>
+            </div>
+          </div>
+        </div>
+        <section class="footer-say-hi" aria-labelledby="about-footer-say-hi-title">
+          <h2 id="about-footer-say-hi-title">Say Hi at <a class="footer-contact__email" href="mailto:nikhilparag@npconscious.com">nikhilparag@npconscious.com</a></h2>
+          <nav class="footer-contact" aria-label="Contact Nikhil">
+            <a class="footer-contact__whatsapp" href="https://wa.me/918088276492" target="_blank" rel="noopener noreferrer"><img class="footer-contact__icon" src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/whatsapp.svg" alt="" width="20" height="20" />WhatsApp</a>
+            <a href="tel:+918088276492"><svg class="footer-contact__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h3l2 5-2.2 1.8a15 15 0 0 0 6.4 6.4L16 14l5 2v3c0 1.1-.9 2-2 2C10 21 3 14 3 5c0-1.1.9-2 2-2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>Call 8088276492</a>
+            <a href="https://www.instagram.com/nikhil_lord_of_edo/" target="_blank" rel="noopener noreferrer"><img class="footer-contact__icon footer-contact__icon--light" src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/instagram.svg" alt="" width="20" height="20" />Instagram</a>
+          </nav>
+        </section>
+      </div>
+      <div class="footer__legal"><span>&copy; {new Date().getFullYear()} Nikhil Parag</span></div>
+    </div>
+  </footer>
 
   <style is:global>
     html[data-type="service"] body { color-scheme: light; background: var(--p-bg); color: var(--p-ink); font-family: var(--font-text); }
     html[data-type="service"] body::before { display: none; }
     html[data-type="service"] main { width: 100%; max-width: none; margin: 0; overflow: visible; }
-    html[data-type="service"] .about-split {
-      position: relative; display: flex; min-height: calc(100svh - 80px); overflow: hidden;
-      background: #e8e8e3; isolation: isolate;
-    }
-    html[data-type="service"] .about-panel {
-      position: relative; display: block; flex: 1 1 0; min-width: 0; min-height: calc(100svh - 80px);
-      overflow: hidden; color: #fff; text-decoration: none; isolation: isolate;
-      transition: flex-grow .65s cubic-bezier(.2,.75,.2,1);
-    }
-    html[data-type="service"] .about-panel__image,
-    html[data-type="service"] .about-panel__shade { position: absolute; inset: 0; width: 100%; height: 100%; }
-    html[data-type="service"] .about-panel__image { z-index: -2; display: block; object-fit: cover; object-position: center 28%; transition: transform .8s cubic-bezier(.2,.75,.2,1); }
-    html[data-type="service"] .about-panel--professional .about-panel__image { object-position: center 22%; }
-    html[data-type="service"] .about-panel--professional .about-panel__image { scale: 1.14; }
-    html[data-type="service"] .about-panel__shade { z-index: -1; background: linear-gradient(180deg,rgba(15,14,13,.03) 25%,rgba(15,14,13,.25) 54%,rgba(15,14,13,.82) 100%); }
-    html[data-type="service"] .about-panel--lorekeeper .about-panel__shade { background: linear-gradient(180deg,rgba(34,19,9,.02) 22%,rgba(40,22,9,.22) 52%,rgba(28,17,12,.82) 100%); }
-    html[data-type="service"] .about-panel__content { position: absolute; inset: auto 0 0; display: flex; flex-direction: column; align-items: flex-start; padding: clamp(32px,6vw,88px); }
-    html[data-type="service"] .about-panel__eyebrow { font-size: var(--t-small); letter-spacing: .12em; text-transform: uppercase; }
-    html[data-type="service"] .about-panel h1,
-    html[data-type="service"] .about-panel h2 { margin: 12px 0 14px; color: #fff; font: 400 clamp(44px,7vw,96px)/.96 var(--font-display); letter-spacing: var(--display-tracking-xl); }
-    html[data-type="service"] .about-panel__description { max-width: 38ch; font-size: clamp(15px,1.35vw,19px); line-height: 1.5; }
-    html[data-type="service"] .about-panel__action { display: flex; width: 100%; max-width: 370px; justify-content: space-between; gap: 20px; margin-top: 28px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.55); font-size: var(--t-small); }
-    html[data-type="service"] .about-panel__action span { font-size: 20px; transition: transform .2s ease; }
-    html[data-type="service"] .about-panel:hover .about-panel__image,
-    html[data-type="service"] .about-panel:focus-visible .about-panel__image { transform: scale(1.035); }
-    html[data-type="service"] .about-panel:hover .about-panel__action span,
-    html[data-type="service"] .about-panel:focus-visible .about-panel__action span { transform: translate(3px,-3px); }
-    html[data-type="service"] .about-split:has(.about-panel--professional:hover) .about-panel--professional,
-    html[data-type="service"] .about-split:has(.about-panel--professional:focus-visible) .about-panel--professional { flex-grow: 1.55; }
-    html[data-type="service"] .about-split:has(.about-panel--professional:hover) .about-panel--lorekeeper,
-    html[data-type="service"] .about-split:has(.about-panel--professional:focus-visible) .about-panel--lorekeeper { flex-grow: .72; }
-    html[data-type="service"] .about-split:has(.about-panel--lorekeeper:hover) .about-panel--lorekeeper,
-    html[data-type="service"] .about-split:has(.about-panel--lorekeeper:focus-visible) .about-panel--lorekeeper { flex-grow: 1.55; }
-    html[data-type="service"] .about-split:has(.about-panel--lorekeeper:hover) .about-panel--professional,
-    html[data-type="service"] .about-split:has(.about-panel--lorekeeper:focus-visible) .about-panel--professional { flex-grow: .72; }
-    html[data-type="service"] .about-panel:focus-visible { outline: 3px solid #fff; outline-offset: -8px; }
-    html[data-type="service"] .about-split__caption { position: absolute; z-index: 3; top: 24px; left: 50%; translate: -50% 0; padding: 10px 15px; border: 1px solid rgba(255,255,255,.55); border-radius: 999px; background: rgba(24,23,21,.38); color: #fff; font-size: 12px; white-space: nowrap; backdrop-filter: blur(10px); }
+    html[data-type="service"] .about-split { position: relative; min-height: calc(100svh - 80px); overflow: hidden; background: #e8e8e3; }
+    html[data-type="service"] .about-split__image { --split: 48%; position: relative; min-height: calc(100svh - 80px); overflow: hidden; isolation: isolate; color: #fff; background: #282522; }
+    html[data-type="service"] .about-split__portrait { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 22%; }
+    html[data-type="service"] .about-split__portrait--professional { transform: scale(1.12) translateX(5.4%); }
+    html[data-type="service"] .about-split__lorekeeper-image { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--split)); transition: clip-path .55s cubic-bezier(.2,.75,.2,1); }
+    html[data-type="service"] .about-split__portrait--lorekeeper { object-position: center 18%; transform: scale(1.16) translateX(-6.8%); }
+    html[data-type="service"] .about-split__shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg,rgba(15,14,13,.05) 24%,rgba(15,14,13,.18) 53%,rgba(15,14,13,.82) 100%); }
+    html[data-type="service"] .about-split__label { position: absolute; z-index: 2; inset: auto auto 0; display: flex; flex-direction: column; align-items: flex-start; box-sizing: border-box; width: 50%; padding: clamp(28px,5.6vw,80px); color: #fff; text-decoration: none; }
+    html[data-type="service"] .about-split__label--professional { left: 0; }
+    html[data-type="service"] .about-split__label--lorekeeper { right: 0; }
+    html[data-type="service"] .about-split__eyebrow { font-size: var(--t-small); letter-spacing: .12em; text-transform: uppercase; }
+    html[data-type="service"] .about-split__title { margin: 12px 0 14px; color: #fff; font: 400 clamp(40px,5.4vw,82px)/.96 var(--font-display); letter-spacing: var(--display-tracking-xl); white-space: nowrap; }
+    html[data-type="service"] .about-split__description { max-width: 38ch; font-size: clamp(15px,1.35vw,19px); line-height: 1.5; }
+    html[data-type="service"] .about-split__action { display: flex; width: 100%; max-width: 370px; justify-content: space-between; gap: 20px; margin-top: 28px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.55); font-size: var(--t-small); }
+    html[data-type="service"] .about-split__action span { font-size: 20px; transition: transform .2s ease; }
+    html[data-type="service"] .about-split__label:hover .about-split__action span,
+    html[data-type="service"] .about-split__label:focus-visible .about-split__action span { transform: translate(3px,-3px); }
+    html[data-type="service"] .about-split__label:focus-visible { outline: 3px solid #fff; outline-offset: -8px; }
+    html[data-type="service"] .about-split__caption { position: absolute; z-index: 3; top: 24px; left: 50%; translate: -50% 0; padding: 10px 15px; border: 1px solid rgba(255,255,255,.55); border-radius: 999px; background: rgba(24,23,21,.38); color: #fff; font-size: 12px; white-space: nowrap; backdrop-filter: blur(10px); pointer-events: none; }
     html[data-type="service"] .about-split__caption span { padding-inline: 5px; color: #f0b17a; }
+    html[data-type="service"] .about-split__divider { position: absolute; z-index: 4; top: 0; bottom: 0; left: var(--split); width: 2px; translate: -50% 0; background: #fff; box-shadow: 0 0 16px rgba(0,0,0,.28); pointer-events: none; transition: left .55s cubic-bezier(.2,.75,.2,1); }
+    html[data-type="service"] .about-split__image { cursor: default; }
     @media (max-width: 767px) {
-      html[data-type="service"] .about-split { display: block; min-height: 0; overflow: visible; }
-      html[data-type="service"] .about-panel { min-height: 68svh; }
-      html[data-type="service"] .about-panel__content { padding: 32px 26px; }
-      html[data-type="service"] .about-panel h1,
-      html[data-type="service"] .about-panel h2 { font-size: clamp(44px,12vw,64px); }
-      html[data-type="service"] .about-panel--professional .about-panel__image { object-position: center 18%; }
-      html[data-type="service"] .about-panel--lorekeeper .about-panel__image { object-position: center 24%; }
-      html[data-type="service"] .about-split__caption { position: absolute; top: 16px; font-size: 11px; }
+      html[data-type="service"] .about-split { min-height: 0; }
+      html[data-type="service"] .about-split__image { min-height: 78svh; }
+      html[data-type="service"] .about-split__portrait--professional { object-position: center 22%; }
+      html[data-type="service"] .about-split__portrait--lorekeeper { object-position: center 18%; }
+      html[data-type="service"] .about-split__label { padding: 28px 20px; }
+      html[data-type="service"] .about-split__title { font-size: clamp(30px,6vw,52px); }
+      html[data-type="service"] .about-split__description { font-size: 14px; }
+      html[data-type="service"] .about-split__action { margin-top: 18px; font-size: 12px; }
+      html[data-type="service"] .about-split__caption { top: 16px; font-size: 11px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      html[data-type="service"] .about-panel, html[data-type="service"] .about-panel__image,
-      html[data-type="service"] .about-panel__action span { transition: none; }
+      html[data-type="service"] .about-split__action span { transition: none; }
+    }
+    /* Reframe the split as a centered portrait, with its choices beside it. */
+    html[data-type="service"] .about-split { background: #fff; }
+    html[data-type="service"] .about-split__image { background: #fff; }
+    html[data-type="service"] .about-split__portrait-frame { position: absolute; inset: 0 auto 0 50%; width: min(86vw, 1440px); height: 100%; translate: -50% 0; overflow: hidden; }
+    html[data-type="service"] .about-split__professional-image,
+    html[data-type="service"] .about-split__lorekeeper-image { position: absolute; inset: 0; transition: clip-path .55s cubic-bezier(.2,.75,.2,1); }
+    html[data-type="service"] .about-split__professional-image { z-index: 1; clip-path: inset(0 calc(100% - var(--split)) 0 0); }
+    html[data-type="service"] .about-split__lorekeeper-image { z-index: 2; clip-path: inset(0 0 0 var(--split)); }
+    html[data-type="service"] .about-split__portrait--professional,
+    html[data-type="service"] .about-split__portrait--lorekeeper { transform: none; object-position: center 22%; }
+    html[data-type="service"] .about-split__shade,
+    html[data-type="service"] .about-split__caption { display: none; }
+    html[data-type="service"] .about-split__divider { position: absolute; z-index: 4; top: 0; bottom: 0; left: var(--split); width: 0; translate: -50% 0; background: transparent; box-shadow: none; pointer-events: none; transition: left .55s cubic-bezier(.2,.75,.2,1); }
+    html[data-type="service"] .about-split__label { z-index: 5; top: 50%; bottom: auto; display: flex; width: min(25vw, 360px); padding: 0; transform: translateY(-50%); color: #262626; }
+    html[data-type="service"] .about-split__label--professional { left: clamp(28px, 5vw, 104px); }
+    html[data-type="service"] .about-split__label--lorekeeper { right: clamp(28px, 5vw, 104px); }
+    html[data-type="service"] .about-split__eyebrow { color: #77746d; font-size: 12px; }
+    html[data-type="service"] .about-split__title { color: #242321; font-size: clamp(38px, 4.3vw, 68px); }
+    html[data-type="service"] .about-split__description { color: #55534e; font-size: 15px; }
+    html[data-type="service"] .about-split__action { border-color: rgba(38,35,31,.28); color: #262626; }
+    html[data-type="service"] footer.about-footer { height: auto; min-height: 0; padding: clamp(28px, 4vw, 56px) 0; border-top: 1px solid rgba(255,255,255,.16); background: #141512; color: #f1f0e9; }
+    html[data-type="service"] footer.about-footer > .wrap { height: auto; }
+    html[data-type="service"] .about-footer .footer-main { display: grid; grid-template-columns: minmax(220px,.75fr) minmax(0,1.25fr); gap: clamp(32px,7vw,100px); align-items: start; }
+    html[data-type="service"] .about-footer .footer-say-hi h2 { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .22em; row-gap: 0; margin: 0 0 20px; font: 400 clamp(32px,4vw,48px)/1.05 var(--font-display); letter-spacing: var(--display-tracking); }
+    html[data-type="service"] .about-footer .footer-contact { display: flex; flex-direction: column; align-items: stretch; gap: 0; width: 100%; margin: 0; padding: 0; border: 0; }
+    html[data-type="service"] .about-footer .footer-contact a { display: inline-flex; width: 100%; max-width: 100%; min-width: 0; min-height: 56px; align-items: center; justify-content: flex-start; gap: 12px; padding: 14px 0; border: 0; border-bottom: 1px solid rgba(255,255,255,.16); border-radius: 0; color: #f1f0e9; font-size: var(--t-small); line-height: 1.4; text-decoration: none; white-space: nowrap; transition: color .18s ease; }
+    html[data-type="service"] .about-footer .footer-contact a:hover,
+    html[data-type="service"] .about-footer .footer-site-card:hover { color: var(--p-accent); }
+    html[data-type="service"] .about-footer .footer-contact__icon { flex: none; width: 36px; height: 36px; object-fit: contain; }
+    html[data-type="service"] .about-footer .footer-contact__icon--light { filter: brightness(0) saturate(100%) invert(44%) sepia(78%) saturate(2450%) hue-rotate(314deg) brightness(102%) contrast(101%); }
+    html[data-type="service"] .about-footer .footer-contact .footer-contact__whatsapp { border-bottom-color: rgba(255,255,255,.16); background: transparent; color: #f1f0e9; }
+    html[data-type="service"] .about-footer .footer-contact .footer-contact__whatsapp img { filter: brightness(0) saturate(100%) invert(57%) sepia(81%) saturate(451%) hue-rotate(89deg) brightness(94%) contrast(91%); }
+    html[data-type="service"] .about-footer .footer-say-hi h2 .footer-contact__email { display: inline-block; width: auto; min-height: 0; padding: 0; border: 0; color: #d94c4c; font: 500 clamp(28px,3vw,40px)/.95 "Caveat", cursive; letter-spacing: 0; text-decoration: none; overflow-wrap: anywhere; }
+    html[data-type="service"] .about-footer .footer-sites > span { display: block; margin-bottom: 10px; color: rgba(241,240,233,.68); font-size: 2em; line-height: 1.1; }
+    html[data-type="service"] .about-footer .footer-site-list { display: grid; gap: 0; }
+    html[data-type="service"] .about-footer .footer-site-card { display: flex; flex-direction: row; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.16); color: #f1f0e9; font-size: var(--t-small); text-decoration: none; transition: color .18s ease; }
+    html[data-type="service"] .about-footer .footer-site-card img { display: block; flex: none; width: 48px; height: 48px; object-fit: contain; }
+    html[data-type="service"] .about-footer .footer__legal { margin-top: 28px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.16); color: rgba(241,240,233,.68); font-size: var(--t-small); }
+    @media (max-width: 767px) {
+      html[data-type="service"] .about-footer .footer-main { grid-template-columns: minmax(0,1fr); gap: 28px; }
+      html[data-type="service"] .about-footer .footer-contact a { width: fit-content; max-width: 100%; }
+    }
+    @media (max-width: 767px) {
+      html[data-type="service"] .about-split__portrait-frame { width: 100%; }
+      html[data-type="service"] .about-split__label { top: auto; bottom: 0; width: 50%; padding: 24px 18px; transform: none; color: #fff; }
+      html[data-type="service"] .about-split__label--professional { left: 0; }
+      html[data-type="service"] .about-split__label--lorekeeper { right: 0; }
+      html[data-type="service"] .about-split__eyebrow,
+      html[data-type="service"] .about-split__title,
+      html[data-type="service"] .about-split__description,
+      html[data-type="service"] .about-split__action { color: #fff; }
+      html[data-type="service"] .about-split__title { font-size: clamp(28px, 7vw, 46px); }
+      html[data-type="service"] .about-split__description { font-size: 13px; }
+      html[data-type="service"] .about-split__action { border-color: rgba(255,255,255,.65); }
     }
   </style>
+  <script>
+    const split = document.querySelector<HTMLElement>("[data-reveal]");
+    if (split) {
+      split.addEventListener("pointermove", (event) => {
+        if (event.pointerType === "touch") return;
+        const bounds = split.getBoundingClientRect();
+        const pointer = (event.clientX - bounds.left) / bounds.width;
+        split.style.setProperty("--split", pointer < 0.5 ? "68%" : "32%");
+      });
+      split.addEventListener("pointerleave", () => split.style.setProperty("--split", "48%"));
+      split.addEventListener("focusin", (event) => {
+        const target = event.target as HTMLElement;
+        split.style.setProperty("--split", target.closest(".about-split__label--professional") ? "68%" : "32%");
+      });
+      split.addEventListener("focusout", () => split.style.setProperty("--split", "48%"));
+    }
+  </script>
 </TasteLayout>
